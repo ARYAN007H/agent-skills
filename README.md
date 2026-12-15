@@ -37,12 +37,13 @@ evidence-based receipt:
   ledger and downgrades the claim to what the evidence supports
   ("demo-ready" is not "finished"). Scope changes are dated edits, never
   silent.
-- **Agent-generated visual card** — the agent renders the receipt facts
-  (bar, built/proof counts, time left, risks, next step) in its own style
-  fitted to the project and surface — text in a TUI, a simple card file
-  elsewhere. One bundled example style is a basic risograph card
-  (`agent-skills/receipts/assets/riso-card-template.svg`): copy it, adapt
-  it, or ignore it. Facts and plain words are required; the look is not.
+- **Agent-generated visual card, graphs first** — the agent renders the
+  receipt facts as big simple charts (built/proof bars, evidence mix,
+  time range) with text kept to labels and counts, in its own style
+  fitted to the project and surface. One bundled example style is a basic
+  risograph card (`agent-skills/receipts/assets/riso-card-template.svg`):
+  copy it, adapt it, or ignore it. Facts and plain words are required;
+  the look is not.
 - **Agent-time remaining, calibrated** — a range with a likely value,
   decomposed from the actual gaps; each snapshot logs estimate vs actual
   agent-time, so later ranges are grounded in real timings. External

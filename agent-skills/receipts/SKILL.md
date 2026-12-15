@@ -155,32 +155,45 @@ picture the user can act on:
   path, or legally-required item can cap the verdict regardless of the
   percentage. Say "capped by X" when true.
 
-### Visual card (agent-generated - style is yours)
+### Visual card (agent-generated - style is yours, graphs first)
 
 When the surface allows it (TUI, chat, saved report, GUI), generate a
-small visual card from the evidence table above - in **your own style**,
-fitted to this project, its brand/feed, and the user's taste (ask or infer
-from the project; terminal-plain in a TUI, print-like in a saved report,
+visual card from the evidence table above - in **your own style**, fitted
+to this project, its brand/feed, and the user's taste (ask or infer from
+the project; terminal-plain in a TUI, print-like in a saved report,
 whatever fits). The style is deliberately not prescribed: a bundled
 example template, `assets/riso-card-template.svg`, shows one basic
 risograph card style (flat spot colours, slight misregistration, grain,
 bold type on paper) that you may copy, adapt, or ignore entirely.
 
-Whatever the style, the card must carry these facts, in plain words:
+**Graphs carry the facts; text is only labels and numbers.** A card that
+is mostly paragraphs with a bar token-pasted on has failed. Devote most of
+the card's area to 2-4 big, simple charts drawn from the evidence table -
+the shapes that usually matter most are completion/proof bars (counts
+against their denominator), a stacked evidence-mix bar (how the outcomes
+split across seen-running / dated-proof / code-only / partial / unknown),
+and a time-range bar (low - likely - high on one honest axis). Pick the
+subset this project can honestly chart; invent nothing to fill a panel.
+Captions stay to short labels and counts - explanation belongs in the
+text receipt below the card, not squeezed onto it.
 
-- Project, agreed bar, date, and audit mode ("we did not run the app -
-  code, screenshots, CI and release files only" beats jargon labels)
-- Completion picture with counts and denominator ("8 of 8 parts built")
-- Proof/evidence strength in plain terms ("7 of 8 seen in a screenshot
-  or release file; 1 code only") - or "not checked" where true
-- Time left as a range with a likely value; external waiting named
+Whatever the style, the card must carry these facts - charted big where
+they are countable, labelled in plain words:
+
+- Header line only: project, agreed bar, date, audit mode ("we did not run
+  the app - code, screenshots, CI and release files only" beats jargon)
+- Built vs promised, as a bar with its count ("8 of 8")
+- Proof/evidence mix, as a bar or stacked bar with counts ("7 of 8 seen;
+  1 code only") - or "not checked" where true
+- Time left as a range bar with a likely marker; external waiting named
   separately, never folded into agent-hours
-- Main risks (the top 2-3 hell-zone items, short)
-- The single next step
+- Main risks (top 2-3, a few words each) and the single next step, as a
+  short footer strip - not paragraphs
 
-Layout, colours, type, and arrangement are the agent's call - a riso
-print card, a terminal block, a minimal table-card are all fine if the
-facts above are instantly readable.
+Layout, colours, type, chart shapes, and arrangement are the agent's call
+within that hierarchy - a riso print card, a terminal block, a minimal
+chart-card are all fine if the facts above dominate the area and are
+instantly readable.
 
 Rules that keep it useful instead of slop:
 
