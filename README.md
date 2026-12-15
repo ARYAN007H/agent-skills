@@ -2,6 +2,11 @@
 
 A growing collection of agent skills. First up: **Receipts**.
 
+[![skills.sh](https://skills.sh/b/ARYAN007H/agent-skills)](https://skills.sh/ARYAN007H/agent-skills)
+[![GitHub stars](https://img.shields.io/github/stars/ARYAN007H/agent-skills?style=flat-square)](https://github.com/ARYAN007H/agent-skills/stargazers)
+
+[English](README.md) | [简体中文](README.zh-CN.md) | [Landing page](https://aryan007h.github.io/agent-skills/)
+
 **Your agent says "90% done." Receipts makes it prove otherwise — or prove it.**
 
 Vibecoding's first 80% is fast and fun: the happy path works, the demo looks
@@ -11,6 +16,10 @@ agent keeps reporting victory.
 
 Receipts is an agent skill that turns "how done is this, honestly?" into an
 evidence-based receipt:
+
+<p align="center">
+  <img src="examples/receipts/demo.gif" width="100%" alt="Receipts demo: asking an agent how done Music0 is and getting an evidence-based receipt">
+</p>
 
 - **Scope first** — done *for whom, at what bar* (works-for-me, public
   release, production?) is agreed from the user's goal and the repo's own
@@ -84,7 +93,10 @@ agent-skills/
     └── SKILL.md      # the receipts skill; future skills are siblings here
 examples/
 └── receipts/
-    └── music0-receipt.md # example receipt (static audit of Music0 v1.0.3)
+    ├── music0-receipt.md # example receipt (static audit of Music0 v1.0.3)
+    └── demo.gif          # README demo animation
+docs/
+└── index.html            # GitHub Pages landing page
 ```
 
 ## Example

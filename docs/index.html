@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Receipts — evidence-based completion receipts for coding agents</title>
+<meta name="description" content="Your agent says 90% done. Receipts makes it prove otherwise — or prove it. An agent skill that audits how done a project really is, how many agent-hours remain, the hell zone, and next steps.">
+<meta property="og:title" content="Receipts — prove you're done">
+<meta property="og:description" content="Evidence-based completion receipts for coding agents: demo-ready vs finished, agent-hours left, the hell zone, and next steps.">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://aryan007h.github.io/agent-skills/demo.gif">
+<meta name="twitter:card" content="summary_large_image">
+<style>
+  :root { color-scheme: dark; }
+  * { box-sizing: border-box; }
+  body { margin:0; font-family: ui-sans-system, system-ui, -apple-system, "Segoe UI", sans-serif; background:#0d1117; color:#e6edf3; line-height:1.6; }
+  a { color:#58a6ff; text-decoration:none; } a:hover { text-decoration:underline; }
+  .wrap { max-width: 920px; margin: 0 auto; padding: 48px 20px 72px; }
+  .badges { display:flex; gap:8px; flex-wrap:wrap; margin-bottom:18px; }
+  .badges img { height:20px; }
+  h1 { font-size: clamp(34px, 6vw, 56px); line-height:1.08; margin: 0 0 14px; letter-spacing:-.02em; }
+  h1 .dim { color:#8b949e; }
+  .lede { font-size:19px; color:#c9d1d9; max-width: 44em; }
+  .install { display:flex; gap:0; align-items:stretch; margin: 26px 0 10px; max-width: 640px; }
+  .install code { flex:1; background:#161b22; border:1px solid #30363d; border-right:none; border-radius:8px 0 0 8px; padding:14px 16px; font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size:15px; overflow-x:auto; white-space:nowrap; }
+  .install button { background:#238636; color:#fff; border:1px solid #238636; border-radius:0 8px 8px 0; padding:0 18px; font-size:15px; cursor:pointer; font-weight:600; }
+  .install button:hover { background:#2ea043; }
+  .note { color:#8b949e; font-size:14px; margin-top:0; }
+  .demo { width:100%; border:1px solid #30363d; border-radius:12px; margin: 30px 0; }
+  h2 { font-size:24px; margin: 40px 0 12px; }
+  .grid { display:grid; grid-template-columns: repeat(auto-fit,minmax(240px,1fr)); gap:14px; }
+  .card { background:#161b22; border:1px solid #30363d; border-radius:12px; padding:18px; }
+  .card strong { display:block; margin-bottom:6px; }
+  .card p { margin:0; color:#c9d1d9; font-size:15px; }
+  pre.receipt { background:#161b22; border:1px solid #30363d; border-radius:12px; padding:18px; overflow-x:auto; font-size:14px; line-height:1.55; }
+  footer { margin-top:56px; color:#8b949e; font-size:14px; border-top:1px solid #21262d; padding-top:20px; }
+  code.inline { background:#161b22; border:1px solid #30363d; border-radius:6px; padding:1px 6px; font-size:.92em; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="badges">
+    <a href="https://skills.sh/ARYAN007H/agent-skills"><img alt="skills.sh" src="https://skills.sh/b/ARYAN007H/agent-skills"></a>
+    <a href="https://github.com/ARYAN007H/agent-skills/stargazers"><img alt="GitHub stars" src="https://img.shields.io/github/stars/ARYAN007H/agent-skills?style=flat-square"></a>
+  </div>
+  <h1>Your agent says “90% done.”<br><span class="dim">Receipts makes it prove it.</span></h1>
+  <p class="lede">Vibecoding's first 80% is fast and fun. The last 20% — integration, failure modes,
+  release mechanics — is where projects stall while the agent keeps declaring victory.
+  Receipts is an agent skill that audits completion with evidence: demo-ready vs finished,
+  agent-hours remaining, the project-specific hell zone, and sequenced next steps.</p>
+
+  <div class="install">
+    <code id="cmd">npx skills add ARYAN007H/agent-skills --skill receipts</code>
+    <button id="copy" type="button">Copy</button>
+  </div>
+  <p class="note">Works with Claude Code, Codex, Cursor, OpenCode and other Agent Skills loaders. No rubric, no scripts — direction and evidence standards for smart agents.</p>
+
+  <img class="demo" src="demo.gif" alt="Demo: asking an agent how done Music0 is, and getting an evidence-based receipt">
+
+  <h2>What you get</h2>
+  <div class="grid">
+    <div class="card"><strong>Scope first</strong><p>“Done” is defined for a specific audience and bar before judging — finished for a hobby release and for production are different verdicts.</p></div>
+    <div class="card"><strong>Verified claims</strong><p>README promises checked against code, tests, CI, releases, screenshots and the wider internet. Every claim carries the evidence actually obtained.</p></div>
+    <div class="card"><strong>Agent-time, honestly</strong><p>Remaining work as a range with a likely value and stated assumptions. External waiting (signing, reviews) is never priced as agent time.</p></div>
+    <div class="card"><strong>Hell zone + next steps</strong><p>The project-specific failure scenarios most likely to bite in the last 20%, and what to do first — riskiest unknowns before polish.</p></div>
+  </div>
+
+  <h2>A real receipt (Music0 v1.0.3, static audit)</h2>
+  <pre class="receipt">Demo-ready    ############ 100%  happy path works
+Finished v1    core: DONE — polish/ops remain
+Agent time     3–10h (likely ~6) + signing = external
+Hell zone      source volatility · gated tests · storage migration
+Next step      spike: playback E2E into automated gate
+Verdict: finished as v1.0.3. Not “90% vibes” — receipted.
+→ <a href="https://github.com/ARYAN007H/agent-skills/blob/main/examples/receipts/music0-receipt.md">examples/receipts/music0-receipt.md</a></pre>
+
+  <h2>Try it</h2>
+  <p>Ask your agent: <em>“Give me an honest receipt for this repo. Done = public release quality.”</em> — or invoke <code class="inline">@receipts</code> directly.</p>
+  <p>Manual install, docs and design principles: <a href="https://github.com/ARYAN007H/agent-skills">github.com/ARYAN007H/agent-skills</a> · also listed on <a href="https://github.com/sickn33/agentic-awesome-skills/pull/3234">Agentic Awesome Skills (PR #3234)</a>.</p>
+
+  <footer>
+    Receipts is part of <a href="https://github.com/ARYAN007H/agent-skills">ARYAN007H/agent-skills</a> — a growing collection of agent skills.
+    MIT licensed. Read-only by default; your agent asks before building, running, or writing anything.
+  </footer>
+</div>
+<script>
+  document.getElementById('copy').addEventListener('click', async function () {
+    try { await navigator.clipboard.writeText(document.getElementById('cmd').textContent.trim()); this.textContent = 'Copied ✓'; }
+    catch (e) { this.textContent = 'Select & copy'; }
+    setTimeout(() => { this.textContent = 'Copy'; }, 1800);
+  });
+</script>
+</body>
+</html>
