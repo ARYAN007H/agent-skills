@@ -29,9 +29,22 @@ evidence-based receipt:
   state. Every claim carries the evidence actually obtained, with dates.
 - **Demo-ready vs finished** — the happy path and the real finish line are
   reported separately, with the denominator shown. No hidden weighting.
-- **Agent-time remaining** — a range with a likely value, decomposed from
-  the actual remaining gaps, calibrated from real task timings when
-  available, with external waiting time (signing, reviews) kept separate.
+- **A living ledger, not a chat answer** — the receipt lives in the repo
+  (`RECEIPTS.md` by default): agreed bar, evidence links, gaps, hell zone,
+  next steps. Any agent can read and update the same file across sessions;
+  snapshots are append-only, so estimate drift stays visible.
+- **Done-claim gate** — before the agent says "done", it updates the
+  ledger and downgrades the claim to what the evidence supports
+  ("demo-ready" is not "finished"). Scope changes are dated edits, never
+  silent.
+- **Plain scorecard** — Built / Proof we could see / Time left, counts
+  first, simple words, no decoration (see the Music0 scorecard below).
+  Text bars in a TUI, the same facts rendered simply in a file; the text
+  twin always travels with the visual.
+- **Agent-time remaining, calibrated** — a range with a likely value,
+  decomposed from the actual gaps; each snapshot logs estimate vs actual
+  agent-time, so later ranges are grounded in real timings. External
+  waiting (signing, reviews) is kept separate.
 - **Hell zone** — the project-specific failure scenarios most likely to
   bite in the last 20%, ranked by impact × uncertainty.
 - **Next steps** — sequenced by dependency and risk, each with how its
@@ -93,7 +106,8 @@ agent-skills/
     └── SKILL.md      # the receipts skill; future skills are siblings here
 examples/
 └── receipts/
-    ├── music0-receipt.md # example receipt (static audit of Music0 v1.0.3)
+    ├── music0-receipt.md # example ledger (static audit of Music0 v1.0.3)
+    ├── music0-scorecard.png # its plain scorecard visual
     └── demo.gif          # README demo animation
 docs/
 └── index.html            # GitHub Pages landing page
@@ -107,6 +121,10 @@ example receipt produced by following this skill in a static audit
 of Music0 v1.0.3 — a finished app its author described as done. The receipt
 confirmed the core, and separated the remaining polish/operations work
 (~3–10 agent-hours, likely ~6, external signing excluded) from features.
+<p align="center">
+  <img src="examples/receipts/music0-scorecard.png" width="100%" alt="Music0 scorecard: 8 of 8 parts built, 7 of 8 with proof we could see, 3-10 hours of agent work left">
+</p>
+
 Note how the verdict depends on the agreed bar: "finished" for a public
 v1.0.3 release and "finished" for a signed production product are different
 claims, and the receipt says which one it judged.

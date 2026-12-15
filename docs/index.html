@@ -62,6 +62,8 @@
     <div class="card"><strong>Scope first</strong><p>“Done” is defined for a specific audience and bar before judging — finished for a hobby release and for production are different verdicts.</p></div>
     <div class="card"><strong>Verified claims</strong><p>README promises checked against code, tests, CI, releases, screenshots and the wider internet. Every claim carries the evidence actually obtained.</p></div>
     <div class="card"><strong>Agent-time, honestly</strong><p>Remaining work as a range with a likely value and stated assumptions. External waiting (signing, reviews) is never priced as agent time.</p></div>
+    <div class="card"><strong>A living ledger</strong><p>The receipt lives in your repo (<code class="inline">RECEIPTS.md</code>) — agreed bar, evidence, gaps, snapshots. Any agent can update the same file; estimate-vs-actual history makes later estimates honest.</p></div>
+    <div class="card"><strong>Done-claim gate</strong><p>Before saying “done”, the agent updates the ledger and downgrades the claim to what the evidence supports. Demo-ready is not finished.</p></div>
     <div class="card"><strong>Hell zone + next steps</strong><p>The project-specific failure scenarios most likely to bite in the last 20%, and what to do first — riskiest unknowns before polish.</p></div>
   </div>
 
@@ -73,6 +75,7 @@ Hell zone      source volatility · gated tests · storage migration
 Next step      spike: playback E2E into automated gate
 Verdict: finished as v1.0.3. Not “90% vibes” — receipted.
 → <a href="https://github.com/ARYAN007H/agent-skills/blob/main/examples/receipts/music0-receipt.md">examples/receipts/music0-receipt.md</a></pre>
+  <img class="demo" src="scorecard.png" alt="Music0 scorecard: 8 of 8 parts built, 7 of 8 with proof we could see, 3-10 hours of agent work left">
 
   <h2>Try it</h2>
   <p>Ask your agent: <em>“Give me an honest receipt for this repo. Done = public release quality.”</em> — or invoke <code class="inline">@receipts</code> directly.</p>
