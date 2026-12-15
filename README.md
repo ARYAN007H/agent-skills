@@ -1,0 +1,126 @@
+# agent-skills
+
+A growing collection of agent skills. First up: **Receipts**.
+
+**Your agent says "90% done." Receipts makes it prove otherwise — or prove it.**
+
+Vibecoding's first 80% is fast and fun: the happy path works, the demo looks
+great. The last 20% — integration, failure modes, release mechanics, the
+stuff nobody screenshots — is where projects stall for weeks while the
+agent keeps reporting victory.
+
+Receipts is an agent skill that turns "how done is this, honestly?" into an
+evidence-based receipt:
+
+- **Scope first** — done *for whom, at what bar* (works-for-me, public
+  release, production?) is agreed from the user's goal and the repo's own
+  promises, roadmap and non-goals. Future work is context, not a deduction.
+- **Verified claims** — README promises are checked against code, tests,
+  CI, releases, screenshots and (when the agent has internet) upstream
+  state. Every claim carries the evidence actually obtained, with dates.
+- **Demo-ready vs finished** — the happy path and the real finish line are
+  reported separately, with the denominator shown. No hidden weighting.
+- **Agent-time remaining** — a range with a likely value, decomposed from
+  the actual remaining gaps, calibrated from real task timings when
+  available, with external waiting time (signing, reviews) kept separate.
+- **Hell zone** — the project-specific failure scenarios most likely to
+  bite in the last 20%, ranked by impact × uncertainty.
+- **Next steps** — sequenced by dependency and risk, each with how its
+  completion will be evidenced.
+
+There is deliberately **no rubric**: no scores, weights, penalties, size
+buckets, or mandated tools/scripts — the checklists in the skill are
+starting points to adapt, not a form to fill. A modern coding agent
+(Claude-class, Astra-class, or any tool-using agent with internet) reads
+the actual project and judges it in its own terms. The skill gives
+direction and evidence standards; the agent does the investigating.
+
+## Try it
+
+Ask your agent, in your project:
+
+> Give me an honest receipt for this repo. Done = public release quality.
+> You may check CI and releases online, but don't build anything.
+
+—or simply: *"How done is this, really? How many agent-hours are left,
+and what are the next steps?"* before accepting any "it's finished" claim.
+
+## Skills
+
+| Skill | What it does | Example |
+|---|---|---|
+| [`receipts`](agent-skills/receipts/SKILL.md) | Evidence-based completion receipts: how done is it, how many agent-hours left, hell zone, next steps | [Music0 receipt](examples/receipts/music0-receipt.md) |
+
+Future skills will be siblings in the same table — one folder per skill
+under `agent-skills/`, each named by its folder/frontmatter `name:`.
+
+## Install
+
+Each skill is a standard `SKILL.md` folder with nothing to compile and no
+dependencies. Install by skill name:
+
+```bash
+# Via the skills CLI (project-local by default; add -g for global):
+npx skills add ARYAN007H/agent-skills --skill receipts
+
+# Manual install (copy one skill folder into your agent's skills dir):
+git clone https://github.com/ARYAN007H/agent-skills.git
+cd agent-skills
+mkdir -p ~/.config/opencode/skills
+cp -R agent-skills/receipts ~/.config/opencode/skills/
+# Claude Code:   mkdir -p ~/.claude/skills && cp -R agent-skills/receipts ~/.claude/skills/
+# agentskills:   mkdir -p ~/.agents/skills && cp -R agent-skills/receipts ~/.agents/skills/
+# Per-project:   mkdir -p <your-project>/.opencode/skills && cp -R agent-skills/receipts <your-project>/.opencode/skills/
+#                (or <your-project>/.claude/skills/ , <your-project>/.agents/skills/)
+```
+
+For any future skill, swap the folder name: `cp -R agent-skills/<skill> <skills-dir>/`.
+
+Layout:
+
+```text
+agent-skills/
+└── receipts/
+    └── SKILL.md      # the receipts skill; future skills are siblings here
+examples/
+└── receipts/
+    └── music0-receipt.md # example receipt (static audit of Music0 v1.0.3)
+```
+
+## Example
+
+[examples/receipts/music0-receipt.md](examples/receipts/music0-receipt.md) is an
+example receipt produced by following this skill in a static audit
+(no build/run, per the requester's constraint)
+of Music0 v1.0.3 — a finished app its author described as done. The receipt
+confirmed the core, and separated the remaining polish/operations work
+(~3–10 agent-hours, likely ~6, external signing excluded) from features.
+Note how the verdict depends on the agreed bar: "finished" for a public
+v1.0.3 release and "finished" for a signed production product are different
+claims, and the receipt says which one it judged.
+
+## Design principles
+
+- **Direction, not hardcoding.** No fixed taxonomy survives contact with a
+  real project. The skill teaches *what to establish* (scope, evidence,
+  gaps, calibration, hell zone) and lets the agent derive the rest.
+- **Evidence over narration.** Code presence ≠ working. Screenshots prove
+  a past moment. CI/release artifacts prove a specific commit. The receipt
+  states which kind of evidence backs every claim — and labels static
+  audits as static.
+- **Honest uncertainty.** Estimates are ranges with stated assumptions and
+  calibration basis. Unknowns are findings, not embarrassments.
+- **No gaming.** Shrinking scope, burying blockers in "out of scope", or
+  averaging away a fatal gap all inflate a verdict. The skill forbids each
+  explicitly; the user-visible scope line makes cheating obvious.
+
+## Limitations
+
+Judgement varies between agents and sessions — that's the trade for not
+hardcoding a rubric. Estimates are only as calibrated as the data
+available. A receipt is an audit, not a guarantee: it cannot verify what
+it was not permitted or able to run, and it says so when that happens.
+
+## License
+
+MIT — see [LICENSE](LICENSE).

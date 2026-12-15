@@ -1,0 +1,11 @@
+{
+  "$schema": "https://skills.sh/schemas/skills.sh.schema.json",
+  "notGrouped": "bottom",
+  "groupings": [
+    {
+      "title": "Agent workflows",
+      "description": "Skills that improve how coding agents work and honestly report progress.",
+      "skills": ["receipts"]
+    }
+  ]
+}
