@@ -37,10 +37,12 @@ evidence-based receipt:
   ledger and downgrades the claim to what the evidence supports
   ("demo-ready" is not "finished"). Scope changes are dated edits, never
   silent.
-- **Plain scorecard** — Built / Proof we could see / Time left, counts
-  first, simple words, no decoration (see the Music0 scorecard below).
-  Text bars in a TUI, the same facts rendered simply in a file; the text
-  twin always travels with the visual.
+- **Agent-generated visual card** — the agent renders the receipt facts
+  (bar, built/proof counts, time left, risks, next step) in its own style
+  fitted to the project and surface — text in a TUI, a simple card file
+  elsewhere. One bundled example style is a basic risograph card
+  (`agent-skills/receipts/assets/riso-card-template.svg`): copy it, adapt
+  it, or ignore it. Facts and plain words are required; the look is not.
 - **Agent-time remaining, calibrated** — a range with a likely value,
   decomposed from the actual gaps; each snapshot logs estimate vs actual
   agent-time, so later ranges are grounded in real timings. External
@@ -108,11 +110,14 @@ Layout:
 ```text
 agent-skills/
 └── receipts/
-    └── SKILL.md      # the receipts skill; future skills are siblings here
+    ├── SKILL.md      # the receipts skill; future skills are siblings here
+    └── assets/
+        └── riso-card-template.svg # optional riso-style card template (example only)
 examples/
 └── receipts/
     ├── music0-receipt.md # example ledger (static audit of Music0 v1.0.3)
-    ├── music0-scorecard.png # its plain scorecard visual
+    ├── music0-riso-card.png # its card rendered in the riso example style
+    ├── music0-scorecard.png # same facts as a plain terminal-style scorecard
     └── demo.gif          # README demo animation
 docs/
 └── index.html            # GitHub Pages landing page
@@ -127,7 +132,7 @@ of Music0 v1.0.3 — a finished app its author described as done. The receipt
 confirmed the core, and separated the remaining polish/operations work
 (~3–10 agent-hours, likely ~6, external signing excluded) from features.
 <p align="center">
-  <img src="examples/receipts/music0-scorecard.png" width="100%" alt="Music0 scorecard: 8 of 8 parts built, 7 of 8 with proof we could see, 3-10 hours of agent work left">
+  <img src="examples/receipts/music0-riso-card.png" width="100%" alt="Music0 visual card in riso style: 8 of 8 parts built, 7 of 8 with proof we could see, 3-10 hours of agent work left">
 </p>
 
 Note how the verdict depends on the agreed bar: "finished" for a public

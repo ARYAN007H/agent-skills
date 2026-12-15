@@ -1,0 +1,48 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="800" viewBox="0 0 1200 800" role="img" aria-label="Receipts card template">
+  <title>Receipts card — basic riso style template (example, adapt freely)</title>
+  <desc>Optional starting point only. Replace every {{PLACEHOLDER}}, adjust colours/type/layout to the project and user taste, or ignore this style entirely. Facts must stay readable and traceable to the receipt evidence table.</desc>
+  <defs>
+    <filter id="grain" x="0" y="0" width="100%" height="100%">
+      <feTurbulence type="fractalNoise" baseFrequency="0.9" numOctaves="2" stitchTiles="stitch" result="n"/>
+      <feColorMatrix in="n" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 0.06 0"/>
+      <feComposite operator="over" in2="SourceGraphic"/>
+    </filter>
+  </defs>
+
+  <!-- paper -->
+  <rect width="1200" height="800" fill="#f4efe4"/>
+  <rect x="28" y="28" width="1144" height="744" fill="none" stroke="#173f35" stroke-width="5"/>
+
+  <!-- misregistered spot-colour offset layer (riso charm: intentionally a few px off) -->
+  <g font-family="Arial Black, Arial, sans-serif" fill="#ff5d8f" opacity="0.75">
+    <text x="84" y="138" font-size="54" font-weight="900">{{PROJECT}}</text>
+  </g>
+  <text x="80" y="134" font-family="Arial Black, Arial, sans-serif" font-size="54" font-weight="900" fill="#173f35">{{PROJECT}}</text>
+  <text x="80" y="178" font-family="Courier New, monospace" font-size="23" fill="#5b5344">{{AGREED_BAR}} · checked {{DATE}}</text>
+  <text x="80" y="208" font-family="Courier New, monospace" font-size="20" fill="#5b5344">{{AUDIT_MODE_IN_PLAIN_WORDS}}</text>
+
+  <!-- completion picture: counts first -->
+  <g font-family="Courier New, monospace" font-size="27" fill="#173f35">
+    <text x="80" y="292">{{BUILT_LABEL}}: {{BUILT_COUNT}}</text>
+    <text x="80" y="340">{{PROOF_LABEL}}: {{PROOF_COUNT}}</text>
+    <text x="80" y="388">{{GAP_NOTE}}</text>
+  </g>
+
+  <!-- time left: range, never a lone point -->
+  <text x="80" y="462" font-family="Arial Black, Arial, sans-serif" font-size="34" font-weight="900" fill="#173f35">{{TIME_LEFT_LABEL}}</text>
+  <text x="80" y="508" font-family="Courier New, monospace" font-size="31" fill="#c21807">{{TIME_RANGE_AND_LIKELY}}</text>
+  <text x="80" y="544" font-family="Courier New, monospace" font-size="20" fill="#5b5344">{{EXTERNAL_WAITING_NOTE_OR_DELETE_THIS_LINE}}</text>
+
+  <line x1="80" y1="584" x2="1120" y2="584" stroke="#173f35" stroke-width="4" stroke-dasharray="14 8"/>
+
+  <!-- risks + next step: short, plain -->
+  <text x="80" y="632" font-family="Arial Black, Arial, sans-serif" font-size="28" font-weight="900" fill="#007a78">{{MAIN_RISKS_HEADING}}</text>
+  <text x="80" y="668" font-family="Courier New, monospace" font-size="23" fill="#173f35">{{RISK_1}}</text>
+  <text x="80" y="698" font-family="Courier New, monospace" font-size="23" fill="#173f35">{{RISK_2}}</text>
+  <text x="80" y="740" font-family="Courier New, monospace" font-size="24" fill="#173f35">Do next: <tspan fill="#c21807">{{NEXT_STEP}}</tspan></text>
+
+  <!-- print grain overlay -->
+  <rect width="1200" height="800" filter="url(#grain)" opacity="0.55"/>
+
+  <text x="1120" y="762" text-anchor="end" font-family="Courier New, monospace" font-size="16" fill="#8a7f6a">receipts · riso template · adapt freely</text>
+</svg>

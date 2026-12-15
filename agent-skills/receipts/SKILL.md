@@ -155,26 +155,32 @@ picture the user can act on:
   path, or legally-required item can cap the verdict regardless of the
   percentage. Say "capped by X" when true.
 
-### The scorecard (visual summary, kept plain)
+### Visual card (agent-generated - style is yours)
 
-When the surface allows it (TUI, chat, saved report), lead the receipt with
-a small scorecard - same facts as the table, scannable in seconds. Keep it
-boringly simple; it is a translation of the evidence, never decoration or
-a new claim. Default shape, adapted as the project needs:
+When the surface allows it (TUI, chat, saved report, GUI), generate a
+small visual card from the evidence table above - in **your own style**,
+fitted to this project, its brand/feed, and the user's taste (ask or infer
+from the project; terminal-plain in a TUI, print-like in a saved report,
+whatever fits). The style is deliberately not prescribed: a bundled
+example template, `assets/riso-card-template.svg`, shows one basic
+risograph card style (flat spot colours, slight misregistration, grain,
+bold type on paper) that you may copy, adapt, or ignore entirely.
 
-```text
-<Project> - how finished is it?
-<Agreed bar> · checked <date> · <audit mode, in plain words>
+Whatever the style, the card must carry these facts, in plain words:
 
-Built              8 of 8 promised parts are built
-Proof we could see 7 of 8 also have a screenshot or release file
-Time left          3-10 hours of agent work, most likely about 6
-                   <external waiting, if any - named separately>
+- Project, agreed bar, date, and audit mode ("we did not run the app -
+  code, screenshots, CI and release files only" beats jargon labels)
+- Completion picture with counts and denominator ("8 of 8 parts built")
+- Proof/evidence strength in plain terms ("7 of 8 seen in a screenshot
+  or release file; 1 code only") - or "not checked" where true
+- Time left as a range with a likely value; external waiting named
+  separately, never folded into agent-hours
+- Main risks (the top 2-3 hell-zone items, short)
+- The single next step
 
-Main risks         1. ...
-                   2. ...
-Do next            <single most important next step>
-```
+Layout, colours, type, and arrangement are the agent's call - a riso
+print card, a terminal block, a minimal table-card are all fine if the
+facts above are instantly readable.
 
 Rules that keep it useful instead of slop:
 
@@ -184,20 +190,23 @@ Rules that keep it useful instead of slop:
   stays in the text receipt, not on the visual. One short sentence saying
   what was actually checked ("we did not run the app - code, screenshots,
   CI and release files only") beats any methodology label.
-- **No decoration.** No gradients, glows, shadows, 3D, emoji icons,
-  gauges, donuts, or rainbow heatmaps. One accent colour at most; big,
-  readable labels; numbers bigger than decoration.
+- **Style serves facts, never buries them.** Expressive styles (riso
+  print texture, brand colours, playful type) are welcome - decoration
+  that obscures numbers, implies precision, or adds claims is not. No
+  gauges/donuts/truncated axes that fake exactness; keep the palette
+  disciplined (the riso example uses two spot colours) and labels big
+  and readable at a glance.
 - **No fake precision.** Time is a range with a likely value, never a lone
   point. No truncated axes. If something wasn't checked, the row says
   "not checked" instead of inventing a bar.
 - **Text twin always.** The same facts in plain sentences beside or below
   the visual, for accessibility, copy/paste, and screen readers. The
   visual adds nothing the text doesn't say.
-- **Surface-adapted, content-identical.** TUI/chat: text bars like the
-  sample above, compact - verdict, counts, range, risks, next step first.
-  Saved/GUI context: the same scorecard rendered as a simple image or
-  HTML/SVG file using whatever the agent has available - no prescribed
-  tool or format, and never a dashboard the data doesn't fill.
+- **Surface-adapted, content-identical.** Same facts everywhere; only the
+  rendering changes. TUI/chat: compact text form (verdict, counts, range,
+  risks, next step first). Saved/GUI: render the card as an image/HTML/SVG
+  file with whatever the agent has available - no prescribed tool or
+  format, and never a dashboard the data doesn't fill.
 
 ## 5. Estimate remaining agent-time, then calibrate it
 
@@ -253,8 +262,8 @@ Agreed bar: <for whom, what standard; scope in/out in one or two lines>
 Last checked: <date> · commit <sha> · <audit mode in plain words>
 Status: <one plain sentence: finished for <bar>, except <cap/gap>>
 
-## Scorecard
-<the §4 scorecard, text twin included>
+## Visual card
+<agent-generated in its own style per §4, text twin included>
 
 ## Evidence and gaps
 | Outcome | Status | Evidence (link/file/date) | Still missing |
