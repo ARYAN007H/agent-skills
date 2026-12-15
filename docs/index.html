@@ -62,25 +62,25 @@
     <div class="card"><strong>Scope first</strong><p>“Done” is defined for a specific audience and bar before judging — finished for a hobby release and for production are different verdicts.</p></div>
     <div class="card"><strong>Verified claims</strong><p>README promises checked against code, tests, CI, releases, screenshots and the wider internet. Every claim carries the evidence actually obtained.</p></div>
     <div class="card"><strong>Agent-time, honestly</strong><p>Remaining work as a range with a likely value and stated assumptions. External waiting (signing, reviews) is never priced as agent time.</p></div>
-    <div class="card"><strong>A living ledger</strong><p>The receipt lives in your repo (<code class="inline">RECEIPTS.md</code>) — agreed bar, evidence, gaps, snapshots. Any agent can update the same file; estimate-vs-actual history makes later estimates honest.</p></div>
-    <div class="card"><strong>Done-claim gate</strong><p>Before saying “done”, the agent updates the ledger and downgrades the claim to what the evidence supports. Demo-ready is not finished.</p></div>
+    <div class="card"><strong>A living ledger (opt-in)</strong><p>Chat is the default. Save a <code class="inline">RECEIPTS.md</code> ledger only when one exists or you agree — then any agent can update the same file across sessions, with estimate-vs-actual snapshots when actuals are measured.</p></div>
+    <div class="card"><strong>Done-claim gate</strong><p>For milestone/release claims, the agent aligns the claim with obtained evidence — demo-ready is not finished. Routine task completions skip the ceremony.</p></div>
     <div class="card"><strong>Hell zone + next steps</strong><p>The project-specific failure scenarios most likely to bite in the last 20%, and what to do first — riskiest unknowns before polish.</p></div>
   </div>
 
   <h2>A real receipt (Music0 v1.0.3, static audit)</h2>
-  <pre class="receipt">Demo-ready    ############ 100%  happy path works
-Finished v1    core: DONE — polish/ops remain
-Agent time     3–10h (likely ~6) + signing = external
+  <pre class="receipt">Built          9 of 12 in-scope outcomes built
+Proof          4 of 12 with commit-matched proof (app not run locally)
+Agent time     3.5–8h (likely ~5) + signing = external waiting
 Hell zone      source volatility · gated tests · storage migration
 Next step      spike: playback E2E into automated gate
-Verdict: finished as v1.0.3. Not “90% vibes” — receipted.
+Verdict: core finished for public v1.0.3; hardening bar not yet met. Receipted, not vibes.
 → <a href="https://github.com/ARYAN007H/agent-skills/blob/main/examples/receipts/music0-receipt.md">examples/receipts/music0-receipt.md</a></pre>
   <p class="note">Same receipt as an agent-styled card (riso print example — agents pick their own style per project):</p>
-  <img class="demo" src="riso-card.png" alt="Music0 riso-style card: 8 of 8 parts built, 7 of 8 with proof we could see, 3-10 hours of agent work left">
+  <img class="demo" src="riso-card.png" alt="Music0 riso-style card: 9 of 12 outcomes built, 4 of 12 with commit-matched proof, 3.5-8 hours of agent work left">
 
   <h2>Try it</h2>
   <p>Ask your agent: <em>“Give me an honest receipt for this repo. Done = public release quality.”</em> — or invoke <code class="inline">@receipts</code> directly. Ordinary words work too: <em>review this honestly, rate this app, how ready is this, ship-ready?, percentage done?</em></p>
-  <p>Manual install, docs and design principles: <a href="https://github.com/ARYAN007H/agent-skills">github.com/ARYAN007H/agent-skills</a> · also listed on <a href="https://github.com/sickn33/agentic-awesome-skills/pull/3234">Agentic Awesome Skills (PR #3234)</a>.</p>
+  <p>Manual install, docs and design principles: <a href="https://github.com/ARYAN007H/agent-skills">github.com/ARYAN007H/agent-skills</a> · submitted to <a href="https://github.com/sickn33/agentic-awesome-skills/pull/3234">Agentic Awesome Skills (PR #3234)</a> and <a href="https://github.com/github/awesome-copilot/pull/7204">Awesome GitHub Copilot (PR #7204)</a>.</p>
 
   <footer>
     Receipts is part of <a href="https://github.com/ARYAN007H/agent-skills">ARYAN007H/agent-skills</a> — a growing collection of agent skills.

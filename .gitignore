@@ -1,2 +1,3 @@
 # Local test clones / audits — never part of the skill repo
 /test-cases/
+__pycache__/

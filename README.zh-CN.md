@@ -2,6 +2,8 @@
 
 一个持续增长的 Agent Skills 集合。第一个技能：**Receipts（完成回执）**。
 
+> 简略版（布局与最新资产以英文 README 为准；技能本体 `agent-skills/receipts/SKILL.md` 为英文）。
+
 [![skills.sh](https://skills.sh/b/ARYAN007H/agent-skills)](https://skills.sh/ARYAN007H/agent-skills)
 [![GitHub stars](https://img.shields.io/github/stars/ARYAN007H/agent-skills?style=flat-square)](https://github.com/ARYAN007H/agent-skills/stargazers)
 

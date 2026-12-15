@@ -1,50 +1,46 @@
 # Receipts — <project>
 
-Agreed bar: <for whom, what standard — e.g. public v1.0 release>
-In scope: <promised journeys/platforms for this verdict>
-Out of scope: <roadmap/future items — context, not deductions>
-Last checked: <YYYY-MM-DD> · commit <sha> · <audit mode in plain words:
-  e.g. "we ran the tests and hit the live site" / "static check only — code,
-  screenshots, CI and release files; the app was not run">
-Status: <one plain sentence — finished for <bar>, except <cap/gap>>
+**Status:** <one plain sentence — e.g. Demo-ready, not finished for <bar>; capped by <blocker>>
+**Checked:** <YYYY-MM-DD> · `<commit-sha[+dirty]>` · <runtime check | code + CI check | static check — explain in plain words>
 
 ## Scorecard
 
-Built:              <x of y> — <what's missing, in a few words>
-Proof we could see: <x of y> — <seen running / dated proof / code only / not checked>
-Time left:          <low>–<high> hours of agent work, most likely about <likely>
-                    <external waiting, if any — named separately, not counted>
-Main risks:         1. ... 2. ... 3. ...
-Do next:            <single most important next step>
+```text
+Built        ████████░░  <x of y> in-scope outcomes built (<brief gap note>)
+Proof        ████░░░░░░  <x of y total> built outcomes verified (<x> of <b> built; <z> partial seen-running not counted)
+To demo      <low>–<high> (likely ~<n>) <or: done; collapse into To bar when bar is a demo>
+To bar       <low>–<high> of agent work (likely ~<n>, <uncalibrated | calibrated>)
+Waiting      <external wait outside agent hours, or none>
+Top risks    1. <risk 1> · 2. <risk 2> · 3. <risk 3>
+Do next      <single highest-leverage next step>
+```
 
-Visual version: <agent-generated card in its own style, or "text only">.
-Text twin: <the same facts in plain sentences, for accessibility/copy-paste>
+Bars: filled blocks = round(10 × count ÷ y). Proof's y is the total in-scope count.
+
+> **Scope —** **Bar:** <for whom, what standard> · **In scope:** <all in-scope journeys & gates> · **Out of scope:** <future/roadmap — context only>
+> **Accepted gaps:** <none, or dated user waiver: `YYYY-MM-DD: <waived gap> — <reason>`>
 
 ## Evidence and gaps
 
-| Outcome | Status | Evidence (link/file/date) | Still missing |
+| Outcome | Status · Evidence | Verified on | Still missing |
 |---|---|---|---|
-| <promised outcome> | <seen running / dated proof / code only / docs only / partial / missing / blocked / not checked> | <file, CI run, release, screenshot + date> | <concrete gap, or —> |
-
-Demo-ready vs finished-for-the-bar: <state separately, with counts>
+| <promised outcome or readiness gate> | <built/partial/missing/blocked> · <seen running/dated proof/code only/docs only/not checked> | <file, test/CI run, release asset + date> | <concrete gap, or —> |
 
 ## Snapshots (append-only)
 
-| Date | Commit | Time left (range, likely) | Done since | Actual agent time | Why the estimate changed |
-|---|---|---|---|---|---|
-| <date> | <sha> | <range, likely — or "uncalibrated"> | <what landed> | <measured how, or n/a baseline> | <discovery that moved it> |
+| Date | Commit | Status (Built · Proof) | Time to bar (range, likely) | Done since | Actual agent time (source) | Why estimate changed |
+|---|---|---|---|---|---|---|
+| <YYYY-MM-DD> | `<sha[+dirty]>` | `<built b/y · proof p/y (p of b built)>` | `<low>–<high>, likely ~<n> (<uncalibrated | calibrated>)` | Baseline receipt | `unmeasured — baseline` | <initial task breakdown & key unknowns> |
 
-## Hell zone
+## Critical risks
 
-1. <concrete failure scenario — who it hits, how you'd know>
-2. ...
+1. **<Concrete failure scenario>** — who/what breaks, how you'd notice, why uncertainty is high.
 
 ## Next steps
 
-1. **<outcome>** — why now; done when: <evidence that proves it>; ~<share of estimate>
-2. ...
+1. **<Outcome>** (`~<share or range>`) — *Why now:* <dependency/risk>. *Done when:* <concrete proof>.
 
 ## Unknowns & decisions needed
 
-- <not verified, and why>
-- <decision only the user can make>
+- <What wasn't checked and why>
+- <User decision that changes bar or scope>

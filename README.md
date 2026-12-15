@@ -29,25 +29,29 @@ evidence-based receipt:
   state. Every claim carries the evidence actually obtained, with dates.
 - **Demo-ready vs finished** — the happy path and the real finish line are
   reported separately, with the denominator shown. No hidden weighting.
-- **A living ledger, not a chat answer** — the receipt lives in the repo
-  (`RECEIPTS.md` by default): agreed bar, evidence links, gaps, hell zone,
-  next steps. Any agent can read and update the same file across sessions;
-  snapshots are append-only, so estimate drift stays visible.
-- **Done-claim gate** — before the agent says "done", it updates the
-  ledger and downgrades the claim to what the evidence supports
-  ("demo-ready" is not "finished"). Scope changes are dated edits, never
-  silent.
+- **A living ledger, but opt-in** — chat is the default output. A durable
+  `RECEIPTS.md` ledger is written/updated only when one already exists or
+  you agree to save it (offered once after a full receipt, never nagged):
+  agreed bar, evidence links, gaps, hell zone, next steps, append-only
+  snapshots any agent can update across sessions.
+- **Done-claim gate, scoped** — when evaluating a milestone/release
+  completion claim, it aligns the claim with obtained evidence
+  ("demo-ready" is not "finished") and updates the ledger if present in an
+  active writable repo. Routine single-task completions skip the ceremony.
+  Scope changes are dated edits, never silent.
 - **Agent-generated visual card, graphs first** — the agent renders the
   receipt facts as big simple charts (built/proof bars, evidence mix,
   time range) with text kept to labels and counts, in its own style
   fitted to the project and surface. One bundled example style is a basic
   risograph card (`agent-skills/receipts/assets/riso-card-template.svg`):
   copy it, adapt it, or ignore it. Facts and plain words are required;
-  the look is not.
-- **Agent-time remaining, calibrated** — a range with a likely value,
-  decomposed from the actual gaps; each snapshot logs estimate vs actual
-  agent-time, so later ranges are grounded in real timings. External
-  waiting (signing, reviews) is kept separate.
+  the look is not. Image cards only when you ask for one — TUI/chat
+  defaults to text bars.
+- **Agent-time remaining, honestly labelled** — a range with a likely
+  value, decomposed from the actual gaps. Snapshots log estimate vs actual
+  only when actuals are measured (user-reported/session log; otherwise
+  `unmeasured` and the range stays `uncalibrated`). External waiting
+  (signing, reviews) is kept separate.
 - **Hell zone** — the project-specific failure scenarios most likely to
   bite in the last 20%, ranked by impact × uncertainty.
 - **Next steps** — sequenced by dependency and risk, each with how its
@@ -55,7 +59,9 @@ evidence-based receipt:
 
 There is deliberately **no rubric**: no scores, weights, penalties, size
 buckets, or mandated tools/scripts — the checklists in the skill are
-starting points to adapt, not a form to fill. A modern coding agent
+starting points to adapt, not a form to fill. What *is* fixed is only the
+evidence invariants (denominators, evidence grades, freshness, scope
+lock) — the project taxonomy around them is the agent's to derive. A modern coding agent
 (Claude-class, Astra-class, or any tool-using agent with internet) reads
 the actual project and judges it in its own terms. The skill gives
 direction and evidence standards; the agent does the investigating.
@@ -119,7 +125,6 @@ examples/
 └── receipts/
     ├── music0-receipt.md # example ledger (static audit of Music0 v1.0.3)
     ├── music0-riso-card.png # its card rendered in the riso example style
-    ├── music0-scorecard.png # same facts as a plain terminal-style scorecard
     └── demo.gif          # README demo animation
 docs/
 └── index.html            # GitHub Pages landing page
@@ -131,10 +136,11 @@ docs/
 example receipt produced by following this skill in a static audit
 (no build/run, per the requester's constraint)
 of Music0 v1.0.3 — a finished app its author described as done. The receipt
-confirmed the core, and separated the remaining polish/operations work
-(~3–10 agent-hours, likely ~6, external signing excluded) from features.
+confirmed the core (9 of 12 in-scope outcomes built, 4 of 12 with
+commit-matched proof), and separated the remaining hardening work
+(3.5–8 agent-hours, likely ~5, external signing excluded) from features.
 <p align="center">
-  <img src="examples/receipts/music0-riso-card.png" width="100%" alt="Music0 visual card in riso style: 8 of 8 parts built, 7 of 8 with proof we could see, 3-10 hours of agent work left">
+  <img src="examples/receipts/music0-riso-card.png" width="100%" alt="Music0 visual card in riso style: 9 of 12 outcomes built, 4 of 12 with commit-matched proof, 3.5-8 hours of agent work left">
 </p>
 
 Note how the verdict depends on the agreed bar: "finished" for a public
@@ -143,13 +149,14 @@ claims, and the receipt says which one it judged.
 
 ## Proof (evals)
 
-[`evals/`](evals/README.md) holds the test protocol plus a planted-gap
-fixture whose README claims "all done, tests pass" over a stub login,
-localhost-only payments, CSV-disguised-as-PDF export, and skipped tests.
-A README-only reading accepts the claims; a receipt following this skill
-catches all 6 planted gaps and prices the fix at 8–17 agent-hours. The
-protocol is written for independent blind A/B runs (with vs without the
-skill) — that's the evidence bar this skill is held to.
+Blind A/B results are in [`evals/RESULTS.md`](evals/RESULTS.md) — including
+the unflattering part: on the false-green fixture (mocked tests, fail-open
+auth, fake persistence) a strong no-skill baseline caught all 7 traps and
+the skill arm caught 5 cleanly + 2 partially. Detection is a tie; the
+skill's measured edge is verdict discipline, evidence grading, estimate
+labelling, and ledger continuity (delta case), with zero false alarms on
+the genuinely-finished control case. n=1 per arm, same model family —
+read the caveats in RESULTS before quoting any number.
 
 ## Design principles
 
