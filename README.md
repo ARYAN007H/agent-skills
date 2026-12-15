@@ -113,7 +113,8 @@ agent-skills/
 └── receipts/
     ├── SKILL.md      # the receipts skill; future skills are siblings here
     └── assets/
-        └── riso-card-template.svg # optional riso-style card template (example only)
+        ├── receipt-template.md      # copy-ready ledger skeleton
+        └── riso-card-template.svg   # optional riso-style card template (example only)
 examples/
 └── receipts/
     ├── music0-receipt.md # example ledger (static audit of Music0 v1.0.3)
@@ -139,6 +140,16 @@ confirmed the core, and separated the remaining polish/operations work
 Note how the verdict depends on the agreed bar: "finished" for a public
 v1.0.3 release and "finished" for a signed production product are different
 claims, and the receipt says which one it judged.
+
+## Proof (evals)
+
+[`evals/`](evals/README.md) holds the test protocol plus a planted-gap
+fixture whose README claims "all done, tests pass" over a stub login,
+localhost-only payments, CSV-disguised-as-PDF export, and skipped tests.
+A README-only reading accepts the claims; a receipt following this skill
+catches all 6 planted gaps and prices the fix at 8–17 agent-hours. The
+protocol is written for independent blind A/B runs (with vs without the
+skill) — that's the evidence bar this skill is held to.
 
 ## Design principles
 
