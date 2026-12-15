@@ -67,6 +67,11 @@ Ask your agent, in your project:
 —or simply: *"How done is this, really? How many agent-hours are left,
 and what are the next steps?"* before accepting any "it's finished" claim.
 
+You don't need special words. The skill also triggers on ordinary asks —
+*review this honestly, rate this app, how ready is this, ship-ready?,
+what percentage done, how far along are we?* — whenever they're about a
+project's overall completion/readiness (not a diff code review).
+
 ## Skills
 
 | Skill | What it does | Example |
