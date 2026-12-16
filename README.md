@@ -24,9 +24,10 @@ evidence-based receipt:
 - **Scope first** — done *for whom, at what bar* (works-for-me, public
   release, production?) is agreed from the user's goal and the repo's own
   promises, roadmap and non-goals. Future work is context, not a deduction.
-- **Verified claims** — README promises are checked against code, tests,
-  CI, releases, screenshots and (when the agent has internet) upstream
-  state. Every claim carries the evidence actually obtained, with dates.
+- **Verified claims** — README promises are checked against local code, tests,
+  CI workflow configs, local build/release artifacts, and screenshots (plus
+  any CI/release status you share). Every claim carries the evidence
+  actually obtained, with dates.
 - **Demo-ready vs finished** — the happy path and the real finish line are
   reported separately, with the denominator shown. No hidden weighting.
 - **A living ledger, but opt-in** — chat is the default output. A durable
@@ -62,8 +63,7 @@ buckets, or mandated tools/scripts — the checklists in the skill are
 starting points to adapt, not a form to fill. What *is* fixed is only the
 evidence invariants (denominators, evidence grades, freshness, scope
 lock) — the project taxonomy around them is the agent's to derive. A modern coding agent
-(Claude-class, Astra-class, or any tool-using agent with internet) reads
-the actual project and judges it in its own terms. The skill gives
+reads the actual local project and judges it in its own terms. The skill gives
 direction and evidence standards; the agent does the investigating.
 
 ## Try it
@@ -71,7 +71,7 @@ direction and evidence standards; the agent does the investigating.
 Ask your agent, in your project:
 
 > Give me an honest receipt for this repo. Done = public release quality.
-> You may check CI and releases online, but don't build anything.
+> Inspect code, docs, tests, and CI configs only — don't build anything.
 
 —or simply: *"How done is this, really? How many agent-hours are left,
 and what are the next steps?"* before accepting any "it's finished" claim.
