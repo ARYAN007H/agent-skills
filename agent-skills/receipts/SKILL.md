@@ -22,7 +22,7 @@ No fixed domain taxonomy or weighted score — derive outcomes from the project'
 
 - **Quick check** (casual *"how far along?"* or tiny repos): compact scorecard, top gaps, and single next step in chat — skip tables; report the *inspected* denominator separately (e.g. "built x of y inspected, z uninspected") so inspection coverage never masquerades as completion.
 - **Full receipt** (release readiness, whole-repo audit, or tracked ledger): full verification, range, critical risks, next steps.
-- **Delta audit** (existing `RECEIPTS.md`): read ledger → inspect `git log`/`diff <last-sha>..HEAD` + CI workflow configs (plus any user-supplied CI/release output) → re-verify touched claims and expired proof → append a snapshot row without rewriting history. Read-only git inspection (`log`/`diff`/`show`) is allowed under a static check — it does not execute project code. Preserve the existing ledger's schema and legacy evidence terms (map them in the new snapshot's note); migrate schema only with user approval.
+- **Delta audit** (existing `RECEIPTS.md`): read ledger → inspect `git log`/`diff <last-sha>..HEAD` (with secret exclusions) + CI workflow configs (plus any user-supplied CI/release output) → re-verify touched claims and stale proof (a new commit, config/dependency change, failed same-SHA CI rerun, or deployment drift requires a targeted refresh) → append a snapshot row without rewriting history. Read-only git inspection (`log`/`diff`/`show`) is allowed under a static check — it does not execute project code. Preserve the existing ledger's schema and legacy evidence terms (map them in the new snapshot's note); migrate schema only with user approval.
 
 ## 1. Scope & conflicts
 
@@ -38,7 +38,7 @@ Check repo promises against local code, entrypoints, configs, tests, CI workflow
 - Unwired routes, CLI handlers, or unapplied migrations
 - Stale screenshots, binaries, or release tags older than the audited commit
 
-Label each outcome with **Status** (`built` · `partial` · `missing` · `blocked`) and **Evidence** (`seen running` — non-mocked local execution on this tree or user-supplied CI pass on *this* commit · `dated proof` — artifact, release, or inspected doc matching *this* commit/version · `code only` · `docs only` · `not checked`). Never grant `seen running` when passing tests mock away the real boundary under test. Header audit mode: **runtime check**, **code + CI check**, or **static check**; append `+dirty` to `<sha>` if uncommitted edits exist. Reuse prior proof only when commit, config, and dependencies still match.
+Label each outcome with **Status** (`built` · `partial` · `missing` · `blocked`) and **Evidence** (`seen running` — non-mocked local execution on this tree or user-supplied CI pass on *this* commit · `dated proof` — artifact, release, or inspected doc matching *this* commit/version · `code only` · `docs only` · `not checked`). Never grant `seen running` when passing tests mock away the real boundary under test. Header audit mode: **runtime check**, **code + CI check**, or **static check**; append `+dirty` to `<sha>` if uncommitted edits exist. Reuse prior proof only when commit, config, dependencies, same-SHA CI rerun state, and target deployment are all unchanged and fresh. Unchanged scope does not mean unchanged evidence — a new commit, a failed CI rerun on the same SHA, or deployment drift requires a targeted refresh even when the definition of done stays identical. Evidence that cannot be rechecked keeps its original date and is explicitly labelled stale/unrechecked rather than presented as current.
 
 ## 3. Judge honestly
 
@@ -50,7 +50,7 @@ Label each outcome with **Status** (`built` · `partial` · `missing` · `blocke
 Put the **3-second answer first** (**Status + Scorecard + #1 risk + #1 next move**) before evidence tables.
 
 - **Terminal, PR, or markdown chat:** compact Unicode/text bar scorecard (`Built`, `Proof`, `To demo / To bar`, `Top risks`, `Do next`). Never repeat the same summary prose directly beneath a text scorecard, and never generate SVG/PNG scripts unless the user explicitly requests a visual card.
-- **Visual card** (only when user-requested): let graphs carry the facts (`built`, `proof`, `evidence mix`, `time range`; `assets/riso-card-template.svg` in this skill's directory is an optional reference); show counts before percentages, avoid truncated axes, and include a brief caption alongside non-text images. When proof is low only because the audit was static, the caption says so in plain words ("0 proof because the app wasn't run") so a finished project doesn't read as unverified-by-default.
+- **Visual card** (only when user-requested): let graphs carry the facts (`built`, `proof`, `evidence mix`, `time range`; `assets/riso-card-template.svg` in this skill's directory is an optional reference); build the evidence-mix bar strictly from the five Evidence grades (show any `blocked` count separately, never folded into `code only`); show counts before percentages, avoid truncated axes, and include a brief caption alongside non-text images. When proof is low only because the audit was static, the caption says so in plain words ("0 proof because the app wasn't run") so a finished project doesn't read as unverified-by-default.
 
 ## 5. Time, risks & next steps
 
